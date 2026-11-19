@@ -20,6 +20,7 @@ const toastStore = useToastStore()
 const route = useRoute()
 
 const selected = ref(null)
+const selectedClientData = ref({})
 
 function remove(id) {
     selected.value = id
@@ -27,6 +28,16 @@ function remove(id) {
     const modalDel = document.getElementById('modalDelete')
     if (modalDel) {
         const modalInstance = Modal.getOrCreateInstance(modalDel)
+        modalInstance.show()
+    }
+}
+
+function select(client) {
+    selectedClientData.value = { ...client }
+
+    const modalChange = document.getElementById('modalChange');
+    if (modalChange) {
+        const modalInstance = Modal.getOrCreateInstance(modalChange);
         modalInstance.show()
     }
 }
@@ -65,12 +76,12 @@ function onConfirm() {
         <ControlPanel button-text="Mijoz qo'shish" />
         <SelectFilter />
         <ClientSearchBar />
-        <ClientTable @open="remove" />
+        <ClientTable @delete="remove" @edit="select" />
     </div>
 
     <ModalDelete @confirm="onConfirm" />
     <ClientModalAdd />
-    <ClientModalEdit />
+    <ClientModalEdit :client="selectedClientData" />
 
 </template>
 

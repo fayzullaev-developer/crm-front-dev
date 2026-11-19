@@ -4,6 +4,7 @@ import {useRoute} from "vue-router";
 import {useFetchClients} from "@/stores/client/getClients.js";
 import defaultClientAvatar from "@/assets/images/icons/client-active.svg"
 import deleteIcon from "@/assets/images/icons/delete.svg"
+import editIcon from "@/assets/images/icons/edit.svg"
 
 const clientStore = useFetchClients()
 
@@ -69,11 +70,13 @@ watch(
                 <td class="py-2 py-sm-3 text-break">{{ client.createdAt }}</td>
                 <td class="pe-3 pe-md-4 py-2 py-sm-3">
                     <div class="d-flex justify-content-evenly">
-                        <button type="button" class="img-btn" data-bs-target="#modalChange" data-bs-toggle="modal">
-                            <img src="../../assets/images/icons/edit.svg" alt="edit">
+                        <button type="button"
+                                @click="$emit('edit', client)"
+                                class="img-btn">
+                            <img :src="editIcon" alt="edit">
                         </button>
                         <button type="button"
-                                @click="$emit('open', client.id)"
+                                @click="$emit('delete', client.id)"
                                 class="img-btn">
                             <img :src="deleteIcon" alt="delete">
                         </button>

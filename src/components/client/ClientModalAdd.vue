@@ -152,7 +152,7 @@ function create(event) {
                                 Iltimos, to'g'ri email kiriting.
                             </div>
                         </div>
-                        <div class="mb-3 company">
+                        <div class="mb-3">
                             <label for="workplace" class="col-form-label pt-1 font-poppins fw-normal fs-14">
                                 Ishlash joyi<span class="text-p-blue">*</span>
                             </label>

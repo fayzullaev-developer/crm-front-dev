@@ -1,13 +1,51 @@
 <script setup>
 import {useToastStore} from "@/stores/toast/showToast.js";
+import {useFetchCompanies} from "@/stores/company/getCompanies.js";
+import {reactive, ref, watch} from "vue";
 
 const toastStore = useToastStore()
 
-const handleEdit = () => {
-    // API request...
+const test = console.log()
 
-    toastStore.show("Mijoz muvaffaqiyatli o'zgartirildi!")
-}
+// const form = reactive({
+//     id: '',
+//     name: '',
+//     email: '',
+//     company: {}
+// })
+
+const props = defineProps({
+    client: {
+        type: Object,
+        default: null
+    }
+})
+
+console.log(props.client)
+
+// watch(
+//     () => props.client,
+//     (newClient) => {
+//         if (newClient) {
+//             form.id = newClient.id;
+//             form.name = newClient.givenName;
+//             form.email = newClient.email;
+//             form.company = newClient.company;
+//         }
+//     }
+// );
+
+// selectedClientData = client;
+// selectedClientData.id = client.id;
+// selectedClientData.name = client.givenName;
+// selectedClientData.email = client.email;
+// selectedClientData.company = client.company;
+
+// const handleEdit = () => {
+//     // API request...
+//
+//     toastStore.show("Mijoz muvaffaqiyatli o'zgartirildi!")
+// }
 </script>
 
 <template>
@@ -31,6 +69,7 @@ const handleEdit = () => {
                                 Ism<span class="text-p-blue">*</span>
                             </label>
                             <input type="text"
+                                   v-model="client.givenName"
                                    class="form-control rounded-2 font-poppins fw-normal fs-14"
                                    id="name"
                                    placeholder="Name" />
@@ -40,9 +79,31 @@ const handleEdit = () => {
                                 Email<span class="text-p-blue">*</span>
                             </label>
                             <input type="text"
+                                   v-model="client.email"
                                    class="form-control rounded-2 font-poppins fw-normal fs-14"
                                    id="email"
                                    placeholder="example@mail.com" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="workplace" class="col-form-label pt-1 font-poppins fw-normal fs-14">
+                                Ishlash joyi<span class="text-p-blue">*</span>
+                            </label>
+                            <select
+                                v-model="client.company"
+                                required
+                                name="workplace"
+                                id="workplace"
+                                class="form-select rounded-2 font-poppins fw-normal fs-14"
+                            >
+                                <option value="">Tanlang</option>
+                                <option
+                                    v-for="company in useFetchCompanies().state.companies"
+                                    :key="company.id"
+                                    :value="client.company?.id"
+                                >
+                                    {{ company.name }}
+                                </option>
+                            </select>
                         </div>
                         <div class="mb-3">
                             <label for="password" class="col-form-label pt-1 font-poppins fw-normal fs-14">
