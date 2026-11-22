@@ -33,7 +33,7 @@ function remove(id) {
 }
 
 function select(client) {
-    selectedClientData.value = { ...client }
+    selectedClientData.value = client;
 
     const modalChange = document.getElementById('modalChange');
     if (modalChange) {

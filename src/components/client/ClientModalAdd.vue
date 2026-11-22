@@ -135,7 +135,7 @@ function create(event) {
                                    id="name"
                                    placeholder="Name" />
                             <div class="invalid-feedback">
-                                Iltimos, ismingizni kiriting.
+                                Iltimos, ismni kiriting.
                             </div>
                         </div>
                         <div class="mb-3">

@@ -2,17 +2,9 @@
 import {useToastStore} from "@/stores/toast/showToast.js";
 import {useFetchCompanies} from "@/stores/company/getCompanies.js";
 import {reactive, ref, watch} from "vue";
+import FormButton from "@/components/tags/FormButton.vue";
 
 const toastStore = useToastStore()
-
-const test = console.log()
-
-// const form = reactive({
-//     id: '',
-//     name: '',
-//     email: '',
-//     company: {}
-// })
 
 const props = defineProps({
     client: {
@@ -21,25 +13,43 @@ const props = defineProps({
     }
 })
 
-console.log(props.client)
+function log(arg) {
+    console.log(arg)
+}
 
-// watch(
-//     () => props.client,
-//     (newClient) => {
-//         if (newClient) {
-//             form.id = newClient.id;
-//             form.name = newClient.givenName;
-//             form.email = newClient.email;
-//             form.company = newClient.company;
-//         }
-//     }
-// );
+const isLoading = ref(false);
+const formSubmitted = ref(false);
+const closeModalBtn = ref(null)
+const editedClient = reactive({
+    id: '',
+    name: '',
+    email: '',
+    companyId: ''
+})
 
-// selectedClientData = client;
-// selectedClientData.id = client.id;
-// selectedClientData.name = client.givenName;
-// selectedClientData.email = client.email;
-// selectedClientData.company = client.company;
+watch(
+    () => props.client,
+    (newClient) => {
+        if (newClient) {
+            editedClient.id = newClient.id;
+            editedClient.name = newClient.givenName;
+            editedClient.email = newClient.email;
+            editedClient.companyId = newClient.company?.id;
+        }
+    }
+);
+
+function edit(event) {
+    const form = event.target;
+    if (!form.checkValidity()) {
+        formSubmitted.value = true;
+        return;
+    }
+
+    isLoading.value = true;
+
+    // ...
+}
 
 // const handleEdit = () => {
 //     // API request...
@@ -63,33 +73,45 @@ console.log(props.client)
                     </h1>
                 </div>
                 <div class="modal-body">
-                    <form action="">
+                    <form
+                        @submit.prevent="edit($event)"
+                        :class="{ 'was-validated': formSubmitted }"
+                        novalidate
+                    >
                         <div class="mb-3">
                             <label for="name" class="col-form-label pt-1 font-poppins fw-normal fs-14">
                                 Ism<span class="text-p-blue">*</span>
                             </label>
                             <input type="text"
-                                   v-model="client.givenName"
+                                   v-model.trim="editedClient.name"
+                                   required
                                    class="form-control rounded-2 font-poppins fw-normal fs-14"
                                    id="name"
                                    placeholder="Name" />
+                            <div class="invalid-feedback">
+                                Iltimos, ismni kiriting.
+                            </div>
                         </div>
                         <div class="mb-3">
                             <label for="email" class="col-form-label pt-1 font-poppins fw-normal fs-14">
                                 Email<span class="text-p-blue">*</span>
                             </label>
-                            <input type="text"
-                                   v-model="client.email"
+                            <input type="email"
+                                   v-model.trim="editedClient.email"
+                                   required
                                    class="form-control rounded-2 font-poppins fw-normal fs-14"
                                    id="email"
                                    placeholder="example@mail.com" />
+                            <div class="invalid-feedback">
+                                Iltimos, to'g'ri email kiriting.
+                            </div>
                         </div>
                         <div class="mb-3">
                             <label for="workplace" class="col-form-label pt-1 font-poppins fw-normal fs-14">
                                 Ishlash joyi<span class="text-p-blue">*</span>
                             </label>
                             <select
-                                v-model="client.company"
+                                v-model="editedClient.companyId"
                                 required
                                 name="workplace"
                                 id="workplace"
@@ -99,27 +121,27 @@ console.log(props.client)
                                 <option
                                     v-for="company in useFetchCompanies().state.companies"
                                     :key="company.id"
-                                    :value="client.company?.id"
+                                    :value="company.id"
                                 >
                                     {{ company.name }}
                                 </option>
                             </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="password" class="col-form-label pt-1 font-poppins fw-normal fs-14">
-                                Parol<span class="text-p-blue">*</span>
-                            </label>
-                            <input type="text"
-                                   class="form-control rounded-2 font-poppins fw-normal fs-14"
-                                   id="password"
-                                   placeholder="Parol" />
+                            <div class="invalid-feedback">
+                                Iltimos, ishlash joyini tanlang.
+                            </div>
                         </div>
                         <div class="d-flex justify-content-center">
-                            <button type="button"
-                                    @click="handleEdit"
-                                    class="btn btn-primary rounded-1 btn-p btn-modal font-poppins fw-normal fs-13"
-                                    data-bs-dismiss="modal">
-                                O'zgartirish
+                            <FormButton
+                                type="submit"
+                                :loading="isLoading"
+                                text="O'zgartirish"
+                                class="rounded-1 btn-modal font-poppins fw-normal fs-13"
+                            />
+                            <button
+                                type="button"
+                                ref="closeModalBtn"
+                                data-bs-dismiss="modal"
+                                class="d-none">
                             </button>
                         </div>
                     </form>
