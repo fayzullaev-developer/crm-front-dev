@@ -1,10 +1,15 @@
 <script setup>
+import {computed, reactive, ref, watch} from "vue";
+import {useRoute} from "vue-router";
+import FormButton from "@/components/tags/FormButton.vue";
 import {useToastStore} from "@/stores/toast/showToast.js";
 import {useFetchCompanies} from "@/stores/company/getCompanies.js";
-import {reactive, ref, watch} from "vue";
-import FormButton from "@/components/tags/FormButton.vue";
+import {useChangeClient} from "@/stores/client/changeClient.js";
+import {useFetchClients} from "@/stores/client/getClients.js";
 
 const toastStore = useToastStore()
+const clientStore = useFetchClients()
+const route = useRoute();
 
 const props = defineProps({
     client: {
@@ -13,14 +18,11 @@ const props = defineProps({
     }
 })
 
-function log(arg) {
-    console.log(arg)
-}
-
+const companies = computed(() => useFetchCompanies().state.companies)
 const isLoading = ref(false);
 const formSubmitted = ref(false);
 const closeModalBtn = ref(null)
-const editedClient = reactive({
+const client = reactive({
     id: '',
     name: '',
     email: '',
@@ -31,12 +33,13 @@ watch(
     () => props.client,
     (newClient) => {
         if (newClient) {
-            editedClient.id = newClient.id;
-            editedClient.name = newClient.givenName;
-            editedClient.email = newClient.email;
-            editedClient.companyId = newClient.company?.id;
+            client.id = newClient.id;
+            client.name = newClient.givenName;
+            client.email = newClient.email;
+            client.companyId = newClient.company?.id || '';
         }
-    }
+    },
+    { immediate: true }
 );
 
 function edit(event) {
@@ -48,14 +51,43 @@ function edit(event) {
 
     isLoading.value = true;
 
-    // ...
+    const editedClient = {
+        id: client.id,
+        givenName: client.name,
+        email: client.email,
+        company: '/api/companies/' + client.companyId,
+    }
+
+    useChangeClient().clientChange(editedClient.id, editedClient)
+        .then(() => {
+            toastStore.showToast("Mijoz muvaffaqiyatli o'zgartirildi!", 'success')
+
+            const companyId = route.query.companyId
+            if (companyId === undefined) {
+                clientStore.clientsGet()
+            } else {
+                clientStore.clientsGet('/by-company?companyId=' + companyId)
+            }
+
+            if (closeModalBtn.value) {
+                closeModalBtn.value.click();
+            }
+
+            formSubmitted.value = false;
+        })
+        .catch((err) => {
+            const errorMsg = err.response?.data?.detail;
+            toastStore.showToast("Xatolik:\n" + errorMsg, 'fail')
+
+            if (closeModalBtn.value) {
+                closeModalBtn.value.click();
+            }
+        })
+        .finally(() => {
+            isLoading.value = false;
+        })
 }
 
-// const handleEdit = () => {
-//     // API request...
-//
-//     toastStore.show("Mijoz muvaffaqiyatli o'zgartirildi!")
-// }
 </script>
 
 <template>
@@ -83,7 +115,7 @@ function edit(event) {
                                 Ism<span class="text-p-blue">*</span>
                             </label>
                             <input type="text"
-                                   v-model.trim="editedClient.name"
+                                   v-model.trim="client.name"
                                    required
                                    class="form-control rounded-2 font-poppins fw-normal fs-14"
                                    id="name"
@@ -97,7 +129,7 @@ function edit(event) {
                                 Email<span class="text-p-blue">*</span>
                             </label>
                             <input type="email"
-                                   v-model.trim="editedClient.email"
+                                   v-model.trim="client.email"
                                    required
                                    class="form-control rounded-2 font-poppins fw-normal fs-14"
                                    id="email"
@@ -111,7 +143,7 @@ function edit(event) {
                                 Ishlash joyi<span class="text-p-blue">*</span>
                             </label>
                             <select
-                                v-model="editedClient.companyId"
+                                v-model="client.companyId"
                                 required
                                 name="workplace"
                                 id="workplace"
@@ -119,7 +151,7 @@ function edit(event) {
                             >
                                 <option value="">Tanlang</option>
                                 <option
-                                    v-for="company in useFetchCompanies().state.companies"
+                                    v-for="company in companies"
                                     :key="company.id"
                                     :value="company.id"
                                 >
