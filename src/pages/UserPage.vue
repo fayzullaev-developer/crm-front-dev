@@ -16,7 +16,9 @@ import {useToastStore} from "@/stores/toast/showToast.js";
 const userStore = useFetchUsers()
 const userDeleteStore = useDeleteUser()
 const toastStore = useToastStore()
+
 const deleting = ref(null)
+const selectedUserData = ref({})
 
 function remove(id) {
     deleting.value = id
@@ -24,6 +26,16 @@ function remove(id) {
     const modalDel = document.getElementById('modalDelete')
     if (modalDel) {
         const modalInstance = Modal.getOrCreateInstance(modalDel)
+        modalInstance.show()
+    }
+}
+
+function selectForEdit(user) {
+    selectedUserData.value = user;
+
+    const modalChange = document.getElementById("modalChange");
+    if (modalChange) {
+        const modalInstance = Modal.getOrCreateInstance(modalChange)
         modalInstance.show()
     }
 }
@@ -55,11 +67,11 @@ function onConfirm() {
     <div class="col mx-sm-4 mx-auto">
         <ControlPanel  button-text="Foydalanuvchi qo'shish"/>
         <UserSearchBar />
-        <UserTable @delete="remove" />
+        <UserTable @delete="remove" @edit="selectForEdit" />
     </div>
 
     <UserModalAdd />
-    <UserModalEdit />
+    <UserModalEdit :user="selectedUserData" />
     <ModalDelete @confirm="onConfirm" />
     <ToastNotification />
 
