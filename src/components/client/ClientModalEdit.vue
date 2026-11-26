@@ -78,10 +78,6 @@ function edit(event) {
         .catch((err) => {
             const errorMsg = err.response?.data?.detail;
             toastStore.showToast("Xatolik:\n" + errorMsg, 'fail')
-
-            if (closeModalBtn.value) {
-                closeModalBtn.value.click();
-            }
         })
         .finally(() => {
             isLoading.value = false;

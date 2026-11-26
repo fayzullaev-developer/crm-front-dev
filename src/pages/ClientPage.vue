@@ -19,11 +19,11 @@ const clientDeleteStore = useDeleteClient()
 const toastStore = useToastStore()
 const route = useRoute()
 
-const selected = ref(null)
+const deleting = ref(null)
 const selectedClientData = ref({})
 
 function remove(id) {
-    selected.value = id
+    deleting.value = id
 
     const modalDel = document.getElementById('modalDelete')
     if (modalDel) {
@@ -32,7 +32,7 @@ function remove(id) {
     }
 }
 
-function select(client) {
+function selectForEdit(client) {
     selectedClientData.value = client;
 
     const modalChange = document.getElementById('modalChange');
@@ -43,9 +43,9 @@ function select(client) {
 }
 
 function onConfirm() {
-    if (!selected.value) return
+    if (!deleting.value) return
 
-    clientDeleteStore.clientDelete(selected.value)
+    clientDeleteStore.clientDelete(deleting.value)
         .then(() => {
             toastStore.showToast("Mijoz muvaffaqiyatli o\'chirildi!", 'success')
 
@@ -61,7 +61,7 @@ function onConfirm() {
             toastStore.showToast("Mijozni o\'chirishda xatolik:\n" + errorMsg, 'fail')
         })
         .finally(() => {
-            selected.value = null
+            deleting.value = null
         })
 }
 
@@ -76,7 +76,7 @@ function onConfirm() {
         <ControlPanel button-text="Mijoz qo'shish" />
         <SelectFilter />
         <ClientSearchBar />
-        <ClientTable @delete="remove" @edit="select" />
+        <ClientTable @delete="remove" @edit="selectForEdit" />
     </div>
 
     <ModalDelete @confirm="onConfirm" />

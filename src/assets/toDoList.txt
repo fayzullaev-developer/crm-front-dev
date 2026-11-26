@@ -1,4 +1,4 @@
-1. Kompaniya, user'ni o'zgartirish (patch) (2 soat)
+1. User'ni o'zgartirish (patch) (2 soat)
 2. So'nggi faollikni '4 daqiqa oldin' ga o'xshash jumlalarga o'tkazish (1 soat)
 3. Izlash parametrlarini (search) sozlash
 4. Tizimga kirganda user'larni ichida o'zini ko'rsatmaslik kerak.
@@ -13,6 +13,7 @@ Frontend:
 
 -- bajarilganlar --
 
+18. Kompaniyani o'zgartirish (patch) (2 soat)
 17. Mijozni o'zgartirish (patch) (2+2 soat)
 16. Kompaniyani yaratish (create) (2 soat)
 15. User'ni yaratish (create) (2 soat)

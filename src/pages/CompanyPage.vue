@@ -16,7 +16,9 @@ import {useToastStore} from "@/stores/toast/showToast.js";
 const companyStore = useFetchCompanies()
 const companyDeleteStore = useDeleteCompany()
 const toastStore = useToastStore()
+
 const deleting = ref(null)
+const selectedCompanyData = ref({})
 
 function remove(id) {
     deleting.value = id
@@ -24,6 +26,16 @@ function remove(id) {
     const modalDel = document.getElementById('modalDelete')
     if (modalDel) {
         const modalInstance = Modal.getOrCreateInstance(modalDel)
+        modalInstance.show()
+    }
+}
+
+function selectForEdit(company) {
+    selectedCompanyData.value = company;
+
+    const modalChange = document.getElementById("modalChange")
+    if (modalChange) {
+        const modalInstance = Modal.getOrCreateInstance(modalChange)
         modalInstance.show()
     }
 }
@@ -56,11 +68,11 @@ function onConfirm() {
     <div class="col mx-sm-4 mx-auto">
         <ControlPanel  button-text="Kompaniya qo'shish"/>
         <CompanySearchBar />
-        <CompanyTable @delete="remove" />
+        <CompanyTable @delete="remove" @edit="selectForEdit" />
     </div>
 
     <CompanyModalAdd />
-    <CompanyModalEdit />
+    <CompanyModalEdit :company="selectedCompanyData" />
     <ModalDelete @confirm="onConfirm" />
     <ToastNotification />
 

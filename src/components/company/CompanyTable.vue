@@ -3,6 +3,7 @@ import {useFetchCompanies} from "@/stores/company/getCompanies.js";
 import {computed} from "vue";
 import defaultCompanyAvatar from "@/assets/images/icons/company-active.svg"
 import deleteIcon from "@/assets/images/icons/delete.svg"
+import editIcon from "@/assets/images/icons/edit.svg"
 
 const companyStore = useFetchCompanies()
 
@@ -53,8 +54,10 @@ const host = import.meta.env.VITE_API_DOMEN
                 <td class="py-2 py-sm-3 text-break">{{ company.createdAt }}</td>
                 <td class="pe-3 pe-md-4 py-2 py-sm-3">
                     <div class="d-flex justify-content-evenly">
-                        <button type="button" class="img-btn" data-bs-target="#modalChange" data-bs-toggle="modal">
-                            <img src="../../assets/images/icons/edit.svg" alt="edit">
+                        <button type="button"
+                                @click="$emit('edit', company)"
+                                class="img-btn">
+                            <img :src="editIcon" alt="edit">
                         </button>
                         <button type="button"
                                 @click="$emit('delete', company.id)"
