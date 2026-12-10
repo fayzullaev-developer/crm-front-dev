@@ -4,6 +4,7 @@ import {computed} from "vue";
 import defaultCompanyAvatar from "@/assets/images/icons/company-active.svg"
 import deleteIcon from "@/assets/images/icons/delete.svg"
 import editIcon from "@/assets/images/icons/edit.svg"
+import {timeAgo} from "@/utils/time.js";
 
 const companyStore = useFetchCompanies()
 
@@ -51,7 +52,7 @@ const host = import.meta.env.VITE_API_DOMEN
                 </td>
                 <td class="py-2 py-sm-3 text-break">{{ company.email }}</td>
                 <td class="py-2 py-sm-3 text-break">{{ company.address }}</td>
-                <td class="py-2 py-sm-3 text-break">{{ company.createdAt }}</td>
+                <td class="py-2 py-sm-3 text-break">{{ timeAgo(company.createdAt) }}</td>
                 <td class="pe-3 pe-md-4 py-2 py-sm-3">
                     <div class="d-flex justify-content-evenly">
                         <button type="button"

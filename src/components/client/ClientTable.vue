@@ -5,6 +5,7 @@ import {useFetchClients} from "@/stores/client/getClients.js";
 import defaultClientAvatar from "@/assets/images/icons/client-active.svg"
 import deleteIcon from "@/assets/images/icons/delete.svg"
 import editIcon from "@/assets/images/icons/edit.svg"
+import {timeAgo} from "@/utils/time.js"
 
 const clientStore = useFetchClients()
 
@@ -67,7 +68,7 @@ watch(
                 </td>
                 <td class="py-2 py-sm-3 text-break">{{ client.email }}</td>
                 <td class="py-2 py-sm-3 text-break">{{ client.company?.name || '-'}}</td>
-                <td class="py-2 py-sm-3 text-break">{{ client.createdAt }}</td>
+                <td class="py-2 py-sm-3 text-break">{{ timeAgo(client.createdAt) }}</td>
                 <td class="pe-3 pe-md-4 py-2 py-sm-3">
                     <div class="d-flex justify-content-evenly">
                         <button type="button"

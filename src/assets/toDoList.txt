@@ -1,4 +1,4 @@
-1. So'nggi faollikni '4 daqiqa oldin' ga o'xshash jumlalarga o'tkazish (1 soat)
+1.
 2. Izlash parametrlarini (search) sozlash
 3. Tizimga kirganda user'larni ichida o'zini ko'rsatmaslik kerak.
 4. Chiqish tugmasini o'zini ishlatish kerak.
@@ -7,13 +7,15 @@
 
 Bekendda:
 1. Mijozni, kompaniyani, foydalanuvchini o'chirganda rasmi ham qo'shilib
-   o'chirilishi kerak (Bu bekendda qilingani ma'qulroq)
-2. User'ni patch'ini ko'rib chiqish kerak (controller bilan yozish kerak)
+   o'chirilishi kerak (Bu bekendda qilingani ma'qulroq) -
+2.
 
 Frontend:
 
 -- bajarilganlar --
 
+20. So'nggi faollikni '4 daqiqa oldin' ga o'xshash jumlalarga o'tkazish (1 soat),
+    bunda backenddan keladigan vaqt zonasini (timezone) ham to'g'irlash
 19. User'ni o'zgartirish (patch) (2 soat)
 18. Kompaniyani o'zgartirish (patch) (2 soat)
 17. Mijozni o'zgartirish (patch) (2+2 soat)
