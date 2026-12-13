@@ -1,5 +1,5 @@
 <script setup>
-import {ref} from "vue";
+import {computed, reactive, ref} from "vue";
 import {useRoute} from "vue-router";
 import {Modal} from "bootstrap";
 import Sidebar from "@/components/Sidebar.vue";
@@ -13,6 +13,7 @@ import ModalDelete from "@/components/ModalDelete.vue";
 import {useFetchClients} from "@/stores/client/getClients.js";
 import {useDeleteClient} from "@/stores/client/deleteClient.js";
 import {useToastStore} from "@/stores/toast/showToast.js";
+import {timeAgo} from "@/utils/time.js";
 
 const clientStore = useFetchClients()
 const clientDeleteStore = useDeleteClient()
@@ -21,6 +22,38 @@ const route = useRoute()
 
 const deleting = ref(null)
 const selectedClientData = ref({})
+
+const filters = reactive({
+    name: '',
+    email: '',
+    company: '',
+    activity: ''
+})
+
+const filteredClients = computed(() => {
+    const list = clientStore.state.clients || []
+
+    return list.filter(client => {
+        const nameMatch = (client.givenName || '')
+            .toLowerCase()
+            .includes(filters.name.toLowerCase().trim());
+
+        const emailMatch = (client.email || '')
+            .toLowerCase()
+            .includes(filters.email.toLowerCase().trim());
+
+        const companyMatch = (client.company?.name || '')
+            .toLowerCase()
+            .includes(filters.company.toLowerCase().trim());
+
+        const activityText = timeAgo(client.createdAt) || ''
+        const activityMatch = activityText
+            .toLowerCase()
+            .includes(filters.activity.toLowerCase().trim());
+
+        return nameMatch && emailMatch && companyMatch && activityMatch;
+    })
+})
 
 function remove(id) {
     deleting.value = id
@@ -75,8 +108,8 @@ function onConfirm() {
     <div class="col mx-sm-4 mx-auto">
         <ControlPanel button-text="Mijoz qo'shish" />
         <SelectFilter />
-        <ClientSearchBar />
-        <ClientTable @delete="remove" @edit="selectForEdit" />
+        <ClientSearchBar :filters="filters" />
+        <ClientTable :clients="filteredClients" @delete="remove" @edit="selectForEdit" />
     </div>
 
     <ModalDelete @confirm="onConfirm" />

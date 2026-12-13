@@ -1,5 +1,5 @@
 <script setup>
-import {computed, watch} from "vue";
+import {watch} from "vue";
 import {useRoute} from "vue-router";
 import {useFetchClients} from "@/stores/client/getClients.js";
 import defaultClientAvatar from "@/assets/images/icons/client-active.svg"
@@ -7,9 +7,16 @@ import deleteIcon from "@/assets/images/icons/delete.svg"
 import editIcon from "@/assets/images/icons/edit.svg"
 import {timeAgo} from "@/utils/time.js"
 
-const clientStore = useFetchClients()
+defineProps({
+    clients: {
+        type: Array,
+        required: true,
+    }
+})
 
-const clients = computed(() => clientStore.state.clients)
+defineEmits(['edit', 'delete'])
+
+const clientStore = useFetchClients()
 const host = import.meta.env.VITE_API_DOMEN
 const route = useRoute();
 
@@ -84,6 +91,11 @@ watch(
                     </div>
                 </td>
             </tr>
+            <tr v-if="clients.length === 0">
+                <td colspan="5" class="text-center py-4 text-muted">
+                    Hech qanday ma'lumot topilmadi
+                </td>
+            </tr>
             </tbody>
         </table>
     </div>
@@ -117,15 +129,23 @@ td {
 .img-btn {
     background: none;
     border: none;
+    opacity: 0;
+    pointer-events: none;
     outline: none;
     cursor: pointer;
     padding: 0;
-    transition: transform 0.1s ease;
+    transition: opacity 0.2s ease, transform 0.1s ease;
 }
 
 .img-btn:active {
     transform: scale(0.92);
     filter: brightness(0.8);
+}
+
+tbody tr:hover .img-btn,
+tbody tr:focus-within .img-btn {
+    opacity: 1;
+    pointer-events: auto;
 }
 /* Table - end */
 
