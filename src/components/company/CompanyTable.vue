@@ -1,15 +1,21 @@
 <script setup>
 import {useFetchCompanies} from "@/stores/company/getCompanies.js";
-import {computed} from "vue";
 import defaultCompanyAvatar from "@/assets/images/icons/company-active.svg"
 import deleteIcon from "@/assets/images/icons/delete.svg"
 import editIcon from "@/assets/images/icons/edit.svg"
 import {timeAgo} from "@/utils/time.js";
 
-const companyStore = useFetchCompanies()
+defineProps({
+    companies: {
+        type: Array,
+        required: true,
+    }
+})
 
+defineEmits(['edit', 'delete'])
+
+const companyStore = useFetchCompanies()
 companyStore.companiesGet()
-const companies = computed(() => companyStore.state.companies)
 const host = import.meta.env.VITE_API_DOMEN
 </script>
 
@@ -68,54 +74,16 @@ const host = import.meta.env.VITE_API_DOMEN
                     </div>
                 </td>
             </tr>
+            <tr v-if="companies.length === 0">
+                <td colspan="5" class="text-center py-4 text-muted">
+                    Hech qanday ma'lumot topilmadi
+                </td>
+            </tr>
             </tbody>
         </table>
     </div>
 </template>
 
 <style scoped>
-/* Table - start */
-@media (min-width: 650px) {
-    .action-col {
-        width: 120px;
-        min-width: 120px;
-    }
-}
-
-table {
-    table-layout: fixed;
-    width: 100%;
-}
-
-th {
-    font-weight: 500;
-    opacity: 0.5;
-    color: #334d6e;
-}
-
-td {
-    font-weight: 400;
-    color: #707683;
-}
-
-.img {
-    object-fit: contain;
-    object-position: center;
-}
-
-.img-btn {
-    background: none;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    padding: 0;
-    transition: transform 0.1s ease;
-}
-
-.img-btn:active {
-    transform: scale(0.92);
-    filter: brightness(0.8);
-}
-/* Table - end */
 
 </style>

@@ -102,51 +102,5 @@ watch(
 </template>
 
 <style scoped>
-/* Table - start */
-@media (min-width: 650px) {
-    .action-col {
-        width: 120px;
-        min-width: 120px;
-    }
-}
-
-table {
-    table-layout: fixed;
-    width: 100%;
-}
-
-th {
-    font-weight: 500;
-    opacity: 0.5;
-    color: #334d6e;
-}
-
-td {
-    font-weight: 400;
-    color: #707683;
-}
-
-.img-btn {
-    background: none;
-    border: none;
-    opacity: 0;
-    pointer-events: none;
-    outline: none;
-    cursor: pointer;
-    padding: 0;
-    transition: opacity 0.2s ease, transform 0.1s ease;
-}
-
-.img-btn:active {
-    transform: scale(0.92);
-    filter: brightness(0.8);
-}
-
-tbody tr:hover .img-btn,
-tbody tr:focus-within .img-btn {
-    opacity: 1;
-    pointer-events: auto;
-}
-/* Table - end */
 
 </style>

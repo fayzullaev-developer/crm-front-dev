@@ -62,28 +62,5 @@ defineProps({
 </template>
 
 <style scoped>
-/* Search - start */
-.search {
-    width: auto;
-    height: 42px;
-    background-color: #fff;
-    box-shadow: 0 1px 6px 0 rgb(0, 0, 0, 25%);
-}
-
-.search img {
-    margin: 11px 12px 11px 18px;
-}
-
-.search input {
-    flex-grow: 1;
-    border: none;
-    font-size: 12px;
-}
-
-.search input::placeholder {
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-}
-/* Search - end */
 
 </style>

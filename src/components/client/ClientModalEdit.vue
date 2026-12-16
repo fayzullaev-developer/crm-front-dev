@@ -97,7 +97,7 @@ function edit(event) {
             <div class="modal-content rounded-0 shadow border-0">
                 <div class="modal-header justify-content-center">
                     <h1 class="modal-title font-poppins fw-semibold fs-13" id="modalChangeLabel">
-                        O'zgartirish
+                        Mijoz ma'lumotlarini o'zgartirish
                     </h1>
                 </div>
                 <div class="modal-body">

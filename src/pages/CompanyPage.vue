@@ -1,5 +1,5 @@
 <script setup>
-import {ref} from "vue";
+import {computed, reactive, ref} from "vue";
 import {Modal} from "bootstrap"
 import Sidebar from "@/components/Sidebar.vue";
 import ControlPanel from "@/components/ControlPanel.vue";
@@ -12,6 +12,7 @@ import CompanyModalEdit from "@/components/company/CompanyModalEdit.vue";
 import {useFetchCompanies} from "@/stores/company/getCompanies.js";
 import {useDeleteCompany} from "@/stores/company/deleteCompany.js";
 import {useToastStore} from "@/stores/toast/showToast.js";
+import {timeAgo} from "@/utils/time.js";
 
 const companyStore = useFetchCompanies()
 const companyDeleteStore = useDeleteCompany()
@@ -19,6 +20,38 @@ const toastStore = useToastStore()
 
 const deleting = ref(null)
 const selectedCompanyData = ref({})
+
+const filters = reactive({
+    name: '',
+    email: '',
+    address: '',
+    activity: ''
+})
+
+const filteredCompanies = computed(() => {
+    const list = companyStore.state.companies || []
+
+    return list.filter(company => {
+        const nameMatch = (company.name || '')
+            .toLowerCase()
+            .includes(filters.name.toLowerCase().trim());
+
+        const emailMatch = (company.email || '')
+            .toLowerCase()
+            .includes(filters.email.toLowerCase().trim());
+
+        const addressMatch = (company.address || '')
+            .toLowerCase()
+            .includes(filters.address.toLowerCase().trim());
+
+        const activityText = timeAgo(company.createdAt) || ''
+        const activityMatch = activityText
+            .toLowerCase()
+            .includes(filters.activity.toLowerCase().trim());
+
+        return nameMatch && emailMatch && addressMatch && activityMatch
+    })
+})
 
 function remove(id) {
     deleting.value = id
@@ -67,8 +100,8 @@ function onConfirm() {
 
     <div class="col mx-sm-4 mx-auto">
         <ControlPanel  button-text="Kompaniya qo'shish"/>
-        <CompanySearchBar />
-        <CompanyTable @delete="remove" @edit="selectForEdit" />
+        <CompanySearchBar :filters="filters" />
+        <CompanyTable :companies="filteredCompanies" @delete="remove" @edit="selectForEdit" />
     </div>
 
     <CompanyModalAdd />
