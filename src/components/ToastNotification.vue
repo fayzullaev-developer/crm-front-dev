@@ -48,10 +48,17 @@ watch(
 <style scoped>
 /* toast style - start */
 .toast {
-    min-width: 312px;
-    --bs-toast-max-width: 400px !important;
+    min-width: 100%;
+    --bs-toast-max-width: calc(100vw - 24px);
     box-shadow: none;
     white-space: pre-wrap;
+}
+
+@media (min-width: 425px) {
+    .toast {
+        min-width: 312px;
+        --bs-toast-max-width: 400px;
+    }
 }
 
 .toast-position {

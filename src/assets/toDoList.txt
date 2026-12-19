@@ -1,4 +1,4 @@
-1. Kompaniyani izlash parametrlarini (search) sozlash (2 soat)
+1.
 2. Foydalanuvchini izlash parametrlarini (search) sozlash (2 soat)
 3. Tizimga kirganda user'larni ichida o'zini ko'rsatmaslik kerak.
 4. Chiqish tugmasini o'zini ishlatish kerak.
@@ -14,6 +14,7 @@ Frontend:
 
 -- bajarilganlar --
 
+22. Kompaniyani izlash parametrlarini (search) sozlash (2 soat)
 21. Mijozni izlash parametrlarini (search) sozlash (2 soat)
 20. So'nggi faollikni '4 daqiqa oldin' ga o'xshash jumlalarga o'tkazish (1 soat),
     bunda backenddan keladigan vaqt zonasini (timezone) ham to'g'irlash

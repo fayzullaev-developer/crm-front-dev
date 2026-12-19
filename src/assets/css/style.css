@@ -159,8 +159,15 @@ input, select {
 
 tbody tr:hover .img-btn,
 tbody tr:focus-within .img-btn {
-    opacity: 1;
+    opacity: 1 !important;
     pointer-events: auto;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    tbody tr .img-btn {
+        opacity: 1 !important;
+        pointer-events: auto;
+    }
 }
 /* Table - end */
 
