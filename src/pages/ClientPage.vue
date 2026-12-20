@@ -30,29 +30,31 @@ const filters = reactive({
     activity: ''
 })
 
+function isClientMatch(client) {
+    const nameMatch = (client.givenName || '')
+        .toLowerCase()
+        .includes(filters.name.toLowerCase().trim());
+
+    const emailMatch = (client.email || '')
+        .toLowerCase()
+        .includes(filters.email.toLowerCase().trim());
+
+    const companyMatch = (client.company?.name || '')
+        .toLowerCase()
+        .includes(filters.company.toLowerCase().trim());
+
+    const activityText = timeAgo(client.createdAt) || ''
+    const activityMatch = activityText
+        .toLowerCase()
+        .includes(filters.activity.toLowerCase().trim());
+
+    return nameMatch && emailMatch && companyMatch && activityMatch;
+}
+
 const filteredClients = computed(() => {
     const list = clientStore.state.clients || []
 
-    return list.filter(client => {
-        const nameMatch = (client.givenName || '')
-            .toLowerCase()
-            .includes(filters.name.toLowerCase().trim());
-
-        const emailMatch = (client.email || '')
-            .toLowerCase()
-            .includes(filters.email.toLowerCase().trim());
-
-        const companyMatch = (client.company?.name || '')
-            .toLowerCase()
-            .includes(filters.company.toLowerCase().trim());
-
-        const activityText = timeAgo(client.createdAt) || ''
-        const activityMatch = activityText
-            .toLowerCase()
-            .includes(filters.activity.toLowerCase().trim());
-
-        return nameMatch && emailMatch && companyMatch && activityMatch;
-    })
+    return list.filter(isClientMatch)
 })
 
 function remove(id) {

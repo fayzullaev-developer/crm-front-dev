@@ -1,15 +1,22 @@
 <script setup>
 import {useFetchUsers} from "@/stores/user/getUsers.js";
-import {computed} from "vue";
 import defaultUserAvatar from "@/assets/images/icons/user-active.svg"
 import deleteIcon from "@/assets/images/icons/delete.svg"
 import editIcon from "@/assets/images/icons/edit.svg"
 import {timeAgo} from "@/utils/time.js";
 
+defineProps({
+    users: {
+        type: Array,
+        required: true,
+    }
+})
+
+defineEmits(['edit', 'delete'])
+
 const userStore = useFetchUsers()
 
 userStore.usersGet()
-const users = computed(() => userStore.state.users)
 const host = import.meta.env.VITE_API_DOMEN
 </script>
 
@@ -68,49 +75,16 @@ const host = import.meta.env.VITE_API_DOMEN
                     </div>
                 </td>
             </tr>
+            <tr v-if="users.length === 0">
+                <td colspan="5" class="text-center py-4 text-muted">
+                    Hech qanday ma'lumot topilmadi
+                </td>
+            </tr>
             </tbody>
         </table>
     </div>
 </template>
 
 <style scoped>
-/* Table - start */
-@media (min-width: 650px) {
-    .action-col {
-        width: 120px;
-        min-width: 120px;
-    }
-}
-
-table {
-    table-layout: fixed;
-    width: 100%;
-}
-
-th {
-    font-weight: 500;
-    opacity: 0.5;
-    color: #334d6e;
-}
-
-td {
-    font-weight: 400;
-    color: #707683;
-}
-
-.img-btn {
-    background: none;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    padding: 0;
-    transition: transform 0.1s ease;
-}
-
-.img-btn:active {
-    transform: scale(0.92);
-    filter: brightness(0.8);
-}
-/* Table - end */
 
 </style>
