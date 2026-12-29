@@ -2,8 +2,14 @@
 import {useFetchUsers} from "@/stores/user/getUsers.js";
 import defaultUserAvatar from "@/assets/images/icons/user-active.svg"
 import deleteIcon from "@/assets/images/icons/delete.svg"
+import deleteInactiveIcon from "@/assets/images/icons/delete-inactive.svg"
 import editIcon from "@/assets/images/icons/edit.svg"
 import {timeAgo} from "@/utils/time.js";
+import {useAuthUserStore} from "@/stores/user/authUser.js";
+import {computed} from "vue";
+
+const authUserStore = useAuthUserStore()
+const currentUserEmail = computed(() => authUserStore.authUserEmail);
 
 defineProps({
     users: {
@@ -26,7 +32,10 @@ const host = import.meta.env.VITE_API_DOMEN
         <table class="table mb-0 align-middle font-poppins fs-13">
             <thead class="p-3">
             <tr>
-                <th scope="col" class="ps-3 ps-md-4 py-2 py-sm-3 align-middle text-break">Foy<wbr>da<wbr>la<wbr>nuv<wbr>chi<wbr>lar</th>
+                <th scope="col"
+                    class="ps-3 ps-md-4 py-2 py-sm-3 align-middle text-break">
+                    Foy<wbr>da<wbr>la<wbr>nuv<wbr>chi<wbr>lar
+                </th>
                 <th scope="col" class="py-2 py-sm-3 align-middle text-break">Email</th>
                 <th scope="col" class="py-2 py-sm-3 align-middle text-break">Pa<wbr>rol</th>
                 <th scope="col" class="py-2 py-sm-3 align-middle text-break">So'ng<wbr>gi faol<wbr>lik</th>
@@ -69,8 +78,10 @@ const host = import.meta.env.VITE_API_DOMEN
                         </button>
                         <button type="button"
                                 @click="$emit('delete', user.id)"
+                                :disabled = " currentUserEmail === user.email "
                                 class="img-btn">
-                            <img :src="deleteIcon" alt="delete">
+                            <img :src="currentUserEmail === user.email ? deleteInactiveIcon : deleteIcon"
+                                 alt="delete">
                         </button>
                     </div>
                 </td>

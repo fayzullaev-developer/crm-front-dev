@@ -3,10 +3,11 @@ import Sidebar from "@/components/Sidebar.vue";
 import ControlPanel from "@/components/ControlPanel.vue";
 import FormButton from "@/components/tags/FormButton.vue";
 import {useRouter} from "vue-router";
+import {useAuthUserStore} from "@/stores/user/authUser.js";
 
 const router = useRouter();
 function logOut() {
-    localStorage.removeItem("token");
+    useAuthUserStore().logout()
     router.push("/login");
 }
 </script>
@@ -19,9 +20,7 @@ function logOut() {
     <div class="col mx-sm-4 mx-auto">
         <ControlPanel button-text="Chiqish" />
         <div class="mt-4">
-            <router-link to="/login" custom class="mb-2">
-                <FormButton @click="logOut()" text="Chiqish" />
-            </router-link>
+            <FormButton @click="logOut()" text="Chiqish" class="mb-2" />
             <p>Bu yerda sozlamalar joylashadi</p>
         </div>
     </div>

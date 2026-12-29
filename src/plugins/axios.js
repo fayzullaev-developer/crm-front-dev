@@ -1,4 +1,7 @@
 import axios from "axios";
+import {useRouter} from "vue-router";
+
+const router = useRouter();
 
 axios.interceptors.request.use(config => {
     if (localStorage.getItem("token") !== null) {
@@ -25,6 +28,7 @@ axios.interceptors.response.use(
     error => {
         if (error.response && error.response.status === 401) {
             localStorage.removeItem("token")
+            router.push("/login");
         }
         return Promise.reject(error);
     }

@@ -1,17 +1,18 @@
-1. Tizimga kirganda user'larni ichida o'zini ko'rsatmaslik kerak.
-2. Chiqish tugmasini o'zini ishlatish kerak.
+1. Chiqish tugmasini o'zini ishlatish kerak.
+2. User har tizimga kirganda va har bir harakatida lastActivity o'zgarishi kerak.
 ...
 10. test page'ni olib tashlash va ortiqcha fayllarni o'chirish
 
 Bekendda:
 1. Mijozni, kompaniyani, foydalanuvchini o'chirganda rasmi ham qo'shilib
-   o'chirilishi kerak (Bu bekendda qilingani ma'qulroq) -
+   o'chirilishi kerak (Bu bekendda qilingani ma'qulroq, middle da qilinadi)
 2.
 
 Frontend:
 
 -- bajarilganlar --
 
+24. Tizimga kirganda user'larni ichida o'zini o'chira olmasligi kerak.
 23. Foydalanuvchini izlash parametrlarini (search) sozlash (2 soat)
 22. Kompaniyani izlash parametrlarini (search) sozlash (2 soat)
 21. Mijozni izlash parametrlarini (search) sozlash (2 soat)

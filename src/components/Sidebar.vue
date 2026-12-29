@@ -1,8 +1,8 @@
 <script setup>
 import {useRoute} from "vue-router";
-import {jwtDecode} from "jwt-decode";
-import {useFetchUsers} from "@/stores/user/getUsers.js";
 import {computed, onMounted, reactive, ref, watch} from "vue";
+import {useFetchUsers} from "@/stores/user/getUsers.js";
+import {useAuthUserStore} from "@/stores/user/authUser.js";
 import userIcon from '@/assets/images/icons/user.svg'
 import userActiveIcon from '@/assets/images/icons/user-active.svg'
 import companyIcon from '@/assets/images/icons/company.svg'
@@ -20,12 +20,12 @@ const currentUser = reactive({
     image: ''
 })
 
-const token = localStorage.getItem('token')
-const decoded = jwtDecode(token)
-const authUserEmail = decoded.username
-const userStore = useFetchUsers()
+const authUserStore = useAuthUserStore()
+const authUserEmail = authUserStore.authUserEmail
 
+const userStore = useFetchUsers()
 userStore.usersGet()
+
 const allUsers = computed(() => userStore.state.users)
 const host = import.meta.env.VITE_API_DOMEN
 

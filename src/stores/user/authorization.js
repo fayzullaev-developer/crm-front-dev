@@ -1,5 +1,6 @@
 import {defineStore} from "pinia";
 import axios from "axios";
+import {useAuthUserStore} from "@/stores/user/authUser.js";
 
 const host = import.meta.env.VITE_API_DOMEN;
 
@@ -10,7 +11,7 @@ export const useAuthorization = defineStore(
                 axios.post(host + '/api/users/auth', data)
                     .then((res) => {
                         console.log('token olindi');
-                        localStorage.setItem("token", res.data.token);
+                        useAuthUserStore().login(res.data.token);
                         resolve();
                     })
                     .catch((err) => {
